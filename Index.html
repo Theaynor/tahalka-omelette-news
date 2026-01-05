@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendship Fractured Over Fiver - The Tahalka Omelette News</title>
+    <style>
+        /* --- RESET & BASICS --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif; /* Fallback */
+            background-color: #fcfcfc;
+            color: #111;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; transition: color 0.2s; }
+        a:hover { color: #b72025; }
+
+        /* --- TYPOGRAPHY --- */
+        .serif-font { font-family: 'Georgia', 'Times New Roman', serif; }
+        .sans-font { font-family: 'Arial', Helvetica, sans-serif; }
+
+        /* --- HEADER SECTION --- */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .top-bar {
+            background-color: #f7f7f7;
+            padding: 6px 5%;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            color: #555;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 25px 0 20px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 52px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: #000;
+            line-height: 1;
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 8px;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            border-bottom: 4px solid #333;
+            text-align: center;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 12px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #333;
+        }
+
+        nav li:hover { color: #b72025; cursor: pointer; }
+
+        /* --- MAIN LAYOUT --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 2.5fr 1fr; /* Main Content vs Sidebar */
+            gap: 40px;
+        }
+
+        /* --- ARTICLE STYLES --- */
+        .breadcrumb {
+            font-size: 10px;
+            color: #b72025;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .headline {
+            font-size: 46px;
+            line-height: 1.15;
+            margin-bottom: 15px;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .sub-headline {
+            font-size: 20px;
+            color: #444;
+            margin-bottom: 20px;
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .meta-info {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 20px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+
+        .meta-info strong { color: #b72025; }
+
+        .article-image {
+            width: 100%;
+            height: 450px;
+            background-color: #ddd;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .caption {
+            font-size: 12px;
+            color: #555;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .article-body {
+            font-size: 19px;
+            line-height: 1.6;
+            color: #111;
+            max-width: 95%;
+        }
+
+        .article-body p { margin-bottom: 22px; }
+
+        .dropcap {
+            float: left;
+            font-size: 75px;
+            line-height: 60px;
+            padding-top: 4px;
+            padding-right: 10px;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+            color: #000;
+        }
+
+        /* The specific hindi highlight box */
+        .hindi-highlight {
+            background-color: #fff9e6;
+            border-left: 4px solid #fbc02d;
+            padding: 20px;
+            margin: 25px 0;
+            font-family: 'Georgia', serif;
+        }
+
+        .hindi-highlight h3 {
+            font-size: 14px;
+            color: #b72025;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .hindi-highlight p {
+            font-size: 24px;
+            font-style: italic;
+            line-height: 1.3;
+            margin-bottom: 0;
+            color: #333;
+        }
+
+        /* --- SIDEBAR STYLES --- */
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: 800;
+            border-bottom: 2px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .side-story {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .side-story:last-child { border: none; }
+
+        .side-story h4 {
+            font-size: 18px;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .side-story .author {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #888;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #000;
+            color: #fff;
+            padding: 50px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            margin: 0 15px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .logo { font-size: 32px; }
+            .headline { font-size: 32px; }
+            .article-image { height: 250px; }
+            nav li { font-size: 10px; margin: 0 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar sans-font">
+            <div>Monday, Jan 05, 2026 | Lucknow Edition</div>
+            <div>
+                <a href="#">ePaper</a> &nbsp;|&nbsp; <a href="#">Subscribe</a> &nbsp;|&nbsp; <a href="#">Login</a>
+            </div>
+        </div>
+        
+        <div class="logo-section">
+            <h1 class="logo">The Tahalka Omelette News</h1>
+            <p class="tagline sans-font">Journalism of Integrity, Eggs, and Drama</p>
+        </div>
+
+        <nav class="sans-font">
+            <ul>
+                <li>Home</li>
+                <li>National</li>
+                <li>International</li>
+                <li style="color: #b72025;">Gully Conflict</li>
+                <li>Business</li>
+                <li>Sport</li>
+                <li>Opinion</li>
+                <li>Crossword</li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <main>
+            <article>
+                <div class="breadcrumb sans-font">Home > Cities > Lucknow > Relationship Crisis</div>
+                
+                <h1 class="headline serif-font">Decade-long alliance fractures over disputed ₹5 coin; ‘Fake’ allegation cites thickness</h1>
+                
+                <h2 class="sub-headline serif-font">
+                    The incident, which took place at a local tea stall, has raised serious questions about the volatility of modern friendships and the circulation of older currency variants.
+                </h2>
+
+                <div class="meta-info sans-font">
+                    <span><strong>CHAI TAPRI BUREAU</strong></span> &nbsp;|&nbsp; 
+                    <span>LUCKNOW</span> &nbsp;|&nbsp; 
+                    <span>UPDATED: JANUARY 05, 2026 13:30 IST</span>
+                </div>
+
+                <div class="article-image">
+                    <img src="https://images.unsplash.com/photo-1561414927-6d86591d0c4f?q=80&w=2873&auto=format&fit=crop" alt="Coins on a table">
+                </div>
+                <div class="caption sans-font">
+                    <strong>TENDER TROUBLE:</strong> Representation of the fiscal instrument that allegedly caused the rift between the two parties. | Photo Credit: Special Arrangement
+                </div>
+
+                <div class="article-body serif-font">
+                    <p><span class="dropcap">A</span> severe diplomatic crisis has emerged in the heart of Gomti Nagar today, as a 12-year friendship between Mr. Rahul Verma and Mr. Sameer Khan came to an abrupt halt over a financial dispute involving five Indian Rupees.</p>
+
+                    <p>The conflict reportedly began at approximately 5:45 PM IST at the famous 'Sharma Ji Ki Chai' stall. Witnesses claim Mr. Verma attempted to settle a minor debt using a ₹5 coin that appeared slightly thicker than standard mint issuance. Mr. Khan, the recipient, summarily rejected the tender, classifying it as "counterfeit" and comparing it to a "washer from a hardware store."</p>
+
+                    <div class="hindi-highlight">
+                        <h3>Breaking News</h3>
+                        <p>“₹5 nah dene se dosti me aai, darar! Dost ne Fake samajh ke dosti thori.”</p>
+                    </div>
+
+                    <p>“It is a matter of principle, not principal,” Mr. Khan stated in an exclusive interview with <em>The Tahalka Omelette News</em>. “The coin lacked the requisite sheen. The Ashoka Pillar looked fatigued. If I accept a fake coin from a best friend today, tomorrow he will try to pass off a fake personality. I had to draw the line.”</p>
+
+                    <p>Mr. Verma, currently seeking solace in a separate tea stall, vehemently denied the allegations of forgery. “It was a 2009 mint,” he argued, visibly emotional. “It is legal tender. Just because it is thick doesn't mean it is fake. He broke our brotherhood over a coin I got from an auto-rickshaw driver. Is our bond so fragile?”</p>
+
+                    <p>Economic experts suggest that the circulation of various ₹5 coin designs often leads to confusion in the unorganized retail sector (i.e., Panwaris and Chaiwalas). However, this is the first recorded instance of a friendship termination based on numismatic skepticism in 2026.</p>
+
+                    <p>Mediation efforts led by mutual friends are currently underway, though sources suggest Mr. Khan is demanding a UPI transfer of ₹10 (including emotional damages) to resume diplomatic ties.</p>
+                </div>
+            </article>
+        </main>
+
+        <aside>
+            <div class="sidebar-section">
+                <h3 class="section-header sans-font">Top News</h3>
+                
+                <div class="side-story">
+                    <a href="#">
+                        <h4 class="serif-font">Opinion: Why dipping Parle-G in tea for more than 3 seconds is a high-risk investment</h4>
+                        <span class="author sans-font">By Biscuit Analyst</span>
+                    </a>
+                </div>
+
+                <div class="side-story">
+                    <a href="#">
+                        <h4 class="serif-font">Market Watch: 'Sutta' prices stabilize, but demand for lighter remains volatile</h4>
+                        <span class="author sans-font">By Economy Desk</span>
+                    </a>
+                </div>
+
+                <div class="side-story">
+                    <a href="#">
+                        <h4 class="serif-font">Technology: Man fixes home Wi-Fi by turning it off and on again; claims engineer status</h4>
+                        <span class="author sans-font">By Tech Staff</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-header sans-font">Most Popular</h3>
+                <div class="side-story">
+                    <a href="#">
+                        <h4 class="serif-font">Traffic Alert: Cow sitting in middle of road causes philosophical debate on right of way</h4>
+                    </a>
+                </div>
+                <div class="side-story">
+                    <a href="#">
+                        <h4 class="serif-font">Weather: It is 'too hot' and 'too cold' simultaneously, confirm locals</h4>
+                    </a>
+                </div>
+            </div>
+
+            <div style="background: #f0f0f0; height: 250px; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid #ddd;">
+                <span class="sans-font" style="color: #999; font-size: 12px;">ADVERTISEMENT<br><strong>Use UPI to save Friendship</strong></span>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer class="sans-font">
+        <div class="footer-content">
+            <h2 class="logo" style="color: #fff; font-size: 30px; margin-bottom: 20px;">The Tahalka Omelette News</h2>
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contacts</a>
+                <a href="#">Archive</a>
+                <a href="#">Subscription</a>
+            </div>
+            <p style="margin-top: 30px; font-size: 11px; color: #666;">
+                Copyright © 2026, The Tahalka Omelette News. All rights reserved.<br>
+                Satire produced for demonstration purposes. No real coins were harmed.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
